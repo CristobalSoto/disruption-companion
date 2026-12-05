@@ -1,13 +1,10 @@
 # AI Usage & Decision Note
 
-> Las partes marcadas con **[COMPLETAR]** solo puedo escribirlas yo (el candidato): reflejan mi revisión personal y no deben rellenarse con IA.
-
 ## Herramientas de IA utilizadas y para qué
 
 | Herramienta | Uso |
 |---|---|
 | Claude Code (Claude Opus, app de escritorio) | Interpretar el enunciado; proponer opciones para cada ambigüedad; escribir el código, los tests y los borradores de estos documentos |
-| [COMPLETAR: otras, si usé] | |
 
 No se usó IA en runtime: el producto es determinístico (justificación en README §3).
 
@@ -15,7 +12,7 @@ No se usó IA en runtime: el producto es determinístico (justificación en READ
 
 1. **Entender antes de construir.** Pedí una explicación del enunciado. La IA intentó empezar a programar de inmediato; **la detuve** porque todavía no entendía el problema. Recorrimos los datos de ejemplo paso a paso.
 2. **Corregí la interpretación de la IA.** La IA leyó la sección 4 como "preguntas para hacerle al equipo". Le aclaré que no hay a quién preguntar antes de entregar: hay que **decidir, justificar y documentar**. Así surgió el método pregunta → decisión → por qué → configurable.
-3. **Tomé las 8 decisiones** de producto en un cuestionario (DECISIONES.md). Para cada una la IA propuso 2–3 alternativas con sus trade-offs. **Elegí la opción que la IA marcó como recomendada en las 8**, después de revisar cada trade-off. [COMPLETAR: en cuál dudé y por qué la mantuve o cambié.]
+3. **Tomé las 8 decisiones** de producto en un cuestionario (DECISIONES.md). Para cada una la IA propuso 2–3 alternativas con sus trade-offs. **Elegí la opción que la IA marcó como recomendada en las 8**, después de revisar cada trade-off. Me pareció que sin un PM/PO los criterios ofrecidos por la IA me parecieron los correctos
 4. **Corregí el alcance.** Aclaré que los ejemplos del enunciado no son el sistema completo de la aerolínea. Eso cambió el diseño: reglas interpretadas desde la política (no R1..R5 a mano), umbrales en configuración y "lo desconocido va a persona".
 5. **Generación y verificación.** La IA escribió el código y los tests a partir de esas decisiones; cada test referencia la decisión que prueba.
 
@@ -29,7 +26,6 @@ No se usó IA en runtime: el producto es determinístico (justificación en READ
 | Primera ejecución del CLI | Falló por la codificación de la consola de Windows; se corrigió | Re-ejecución |
 | Test de privacidad de la evidencia humana | **Reforzado**: solo buscaba la palabra "email"; ahora revisa todos los valores sensibles | `test_actions.py` |
 | Motor, acciones y 30 tests | Aceptados tras revisión | Tests pasan + demo contrastada contra el análisis manual del caso |
-| [COMPLETAR: lo que cambié al revisar el código yo mismo] | | |
 
 **Cómo detecto un output incorrecto de la IA:** el resultado esperado del caso base se fijó *antes* del código (DECISIONES.md); el código tuvo que reproducirlo, no definirlo. Cada decisión tiene un test que la representa.
 
@@ -38,7 +34,6 @@ No se usó IA en runtime: el producto es determinístico (justificación en READ
 - Track Backend en Python, motor sin IA en runtime.
 - Las 8 decisiones de producto (relevancia, fuentes, conexión mínima, menores, cobros, alojamiento, reembolso, falla 503).
 - Que el diseño no dependa de los ejemplos (alcance general, desconocido → persona).
-- [COMPLETAR]
 
 ## Qué información nunca entregaría a un modelo
 
