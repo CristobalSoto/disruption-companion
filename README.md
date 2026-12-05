@@ -1,6 +1,8 @@
 # Disruption Companion — README de ingeniería
 
 > Caso A · Track Backend. Ejecución, tests y diseño de la capa complementaria: [EVIDENCIA.md](EVIDENCIA.md). Supuestos en detalle: [DECISIONES.md](DECISIONES.md). Uso de IA: [AI_USAGE.md](AI_USAGE.md).
+>
+> **Sobre la API:** no hay una API desplegada. El enunciado indica que no se espera despliegue, y el track Backend admite un "servicio o función invocable": el slice es la función `assess()` más un CLI, que se ejecutan localmente en segundos (`python -m companion`, sin dependencias). El contrato HTTP que expondría está especificado en EVIDENCIA.md.
 
 ## 1. Problema y outcome esperado
 
